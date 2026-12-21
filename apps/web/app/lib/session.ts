@@ -29,6 +29,9 @@ export const ROLE_COOKIE = 'ss_role';
 export const API_BASE =
   process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
+/** False on Vercel when no API address was set, so only the default of a developer's machine is left. */
+export const HAS_API = !(process.env.VERCEL && new URL(API_BASE).hostname === 'localhost');
+
 export interface Session {
   token: string;
   role: 'reviewer' | 'admin' | 'applicant';

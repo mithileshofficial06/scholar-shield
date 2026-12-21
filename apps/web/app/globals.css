@@ -770,3 +770,21 @@ code,
     transform: none;
   }
 }
+
+/* Shown under the header when this copy of the web app has no API. */
+.preview-notice {
+  background: var(--cyan-soft);
+  border-bottom: var(--bw) solid var(--border);
+}
+
+.preview-notice p {
+  margin-block: 0;
+  padding-block: 12px;
+  font-size: 15px;
+}
+
+.preview-notice a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}

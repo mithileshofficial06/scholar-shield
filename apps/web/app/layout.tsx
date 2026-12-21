@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import { SessionControls } from './components/SessionControls';
 import { SiteNav } from './components/SiteNav';
-import { getSession } from './lib/session';
+import { getSession, HAS_API } from './lib/session';
 import './globals.css';
 import './styles/hero.css';
 import './styles/home.css';
@@ -42,6 +42,8 @@ export const metadata: Metadata = {
   description:
     'An entity-resolution and contradiction-detection engine over scholarship applications. Decision support, not a verdict.',
 };
+
+const REPO_URL = 'https://github.com/mithileshofficial06/scholar-shield';
 
 /**
  * Marks <html> as JS-capable before first paint, so scroll-reveal content is
@@ -85,6 +87,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SessionControls role={session?.role ?? null} />
           </div>
         </header>
+
+        {!HAS_API && (
+          <aside className="preview-notice" aria-label="About this preview">
+            <p className="container">
+              This site is a preview of the pages. The API is not hosted here, so signing in, applying and the
+              reviewer queue do not work. <a href={REPO_URL}>Run the full system from the repository</a> with Docker.
+            </p>
+          </aside>
+        )}
 
         <main id="main">{children}</main>
 
